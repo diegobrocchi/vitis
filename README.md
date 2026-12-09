@@ -33,6 +33,8 @@ La configurazione Astro ricava automaticamente il percorso base dal nome del rep
 
 Il manifest e il service worker sono in `public/`. La prima visita richiede una connessione; dopo il caricamento iniziale, la home e il manuale introduttivo vengono conservati nella cache e possono essere riaperti offline. La cache si aggiorna quando la rete è disponibile.
 
+Il pulsante **Installa app** avvia il prompt nativo nei browser compatibili. Su iPhone e iPad mostra i passaggi per usare **Condividi → Aggiungi alla schermata Home**, perché Safari non espone un prompt di installazione richiamabile dal sito.
+
 ## Ambito della V0
 
 Questa versione presenta la visione e il percorso introduttivo dalla vite alla percezione. Knowledge graph interattivo, ricerca dedicata, archivio bibliografico e backoffice sono fasi successive. I contenuti attuali non presentano dati sperimentali specifici senza fonti.

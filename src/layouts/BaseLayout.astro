@@ -9,8 +9,11 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#173a32" />
     <meta name="description" content={description} />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="VITIS" />
     <link rel="manifest" href={`${base}manifest.webmanifest`} />
     <link rel="icon" type="image/svg+xml" href={`${base}icon.svg`} />
+    <link rel="apple-touch-icon" href={`${base}icon-180.png`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -18,7 +21,72 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
   </head>
   <body>
     <slot />
+    <dialog class="install-dialog" id="install-dialog" aria-labelledby="install-title">
+      <button class="install-close" id="install-close" type="button" aria-label="Chiudi">×</button>
+      <div class="eyebrow">VITIS · PWA</div>
+      <h2 id="install-title">Installa VITIS</h2>
+      <p id="install-message">Aggiungi VITIS alla schermata Home per aprirla come un’app.</p>
+      <ol id="install-steps"></ol>
+      <button class="install-confirm" id="install-confirm" type="button">Ho capito</button>
+    </dialog>
     <script is:inline define:vars={{ base }}>
+      const installButton = document.querySelector('[data-pwa-install]');
+      const installDialog = document.querySelector('#install-dialog');
+      const installMessage = document.querySelector('#install-message');
+      const installSteps = document.querySelector('#install-steps');
+      let installPrompt;
+
+      const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+      const isAppleMobile = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+      if (installButton) {
+        installButton.hidden = false;
+        if (isStandalone()) {
+          installButton.textContent = 'VITIS installata';
+          installButton.disabled = true;
+        }
+
+        window.addEventListener('beforeinstallprompt', (event) => {
+          event.preventDefault();
+          installPrompt = event;
+        });
+
+        installButton.addEventListener('click', async () => {
+          if (isStandalone()) return;
+          if (installPrompt) {
+            const prompt = installPrompt;
+            installPrompt = undefined;
+            await prompt.prompt();
+            const { outcome } = await prompt.userChoice;
+            if (outcome === 'accepted') {
+              installButton.textContent = 'VITIS installata';
+              installButton.disabled = true;
+            }
+            return;
+          }
+
+          installSteps.replaceChildren();
+          if (isAppleMobile()) {
+            installMessage.textContent = 'Su iPhone o iPad puoi aggiungere VITIS alla schermata Home dal menu Condividi.';
+            ['Tocca Condividi nel browser.', 'Scegli “Aggiungi alla schermata Home”.', 'Conferma con “Aggiungi”.'].forEach((step) => {
+              const item = document.createElement('li');
+              item.textContent = step;
+              installSteps.append(item);
+            });
+          } else {
+            installMessage.textContent = 'Apri il menu del browser e scegli “Installa app” o “Aggiungi alla schermata Home”.';
+          }
+          installDialog.showModal();
+        });
+
+        document.querySelector('#install-close').addEventListener('click', () => installDialog.close());
+        document.querySelector('#install-confirm').addEventListener('click', () => installDialog.close());
+        window.addEventListener('appinstalled', () => {
+          installButton.textContent = 'VITIS installata';
+          installButton.disabled = true;
+        });
+      }
+
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => navigator.serviceWorker.register(`${base}service-worker.js`));
       }
@@ -31,4 +99,15 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
   body { margin: 0; min-width: 320px; }
   a { color: inherit; }
   button, a { -webkit-tap-highlight-color: transparent; }
+  .install-dialog { width: min(420px, calc(100vw - 32px)); border: 1px solid #d5d5c8; padding: 28px; color: #263b30; background: #f4f3ec; box-shadow: 0 20px 70px #16281f40; }
+  .install-dialog::backdrop { background: #13231bcc; }
+  .install-dialog .eyebrow { font: 10px 'DM Mono', monospace; letter-spacing: .13em; color: #71805c; }
+  .install-dialog h2 { margin: 14px 0 10px; font: 500 28px 'Playfair Display', serif; }
+  .install-dialog p, .install-dialog li { color: #69736b; font: 13px/1.65 'DM Sans', sans-serif; }
+  .install-dialog ol { padding-left: 20px; }
+  .install-close { float: right; border: 0; background: transparent; color: #69736b; font-size: 24px; cursor: pointer; }
+  .install-confirm { margin-top: 12px; padding: 12px 18px; border: 0; background: #234437; color: #f6f4eb; font: 600 12px 'DM Sans', sans-serif; cursor: pointer; }
+  .install-cta { font: 12px 'DM Sans', sans-serif; cursor: pointer; }
+  .install-cta:disabled { opacity: .7; cursor: default; }
+  .install-cta[hidden] { display: none; }
 </style>
