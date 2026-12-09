@@ -107,3 +107,7 @@ La politica impedisce al service worker corrente di restituire HTML dalla propri
 **Implementazione.** Aggiunta la pagina `manuale/vitigni/` con 12 grappoli fotografati, alt text, didascalia e credito, collegata dal capitolo La vite. Le immagini con licenza Creative Commons sono mantenute localmente per rendere stabile la pubblicazione; i dettagli di attribuzione sono in `docs/media-credits.md`.
 
 **Prevenzione delle regressioni.** Non descrivere questa selezione come esaustiva. Prima di aggiungere varietà, verificare sia che la foto mostri la cultivar nominata sia la relativa licenza e attribuzione. Una foto di un vitigno coltivato in un altro territorio non è prova della sua origine o di una caratteristica enologica.
+
+## 2026-12-09 — CTA per il repertorio dei vitigni
+
+**Aggiornamento.** Il collegamento testuale al repertorio fotografico nel capitolo La vite è stato reso un pulsante a tutta larghezza con etichetta esplicita, contrasto elevato, focus da tastiera visibile e descrizione del contenuto. Rimane un normale link HTML, quindi funziona con tastiera, lettori di schermo e apertura in nuova scheda.
