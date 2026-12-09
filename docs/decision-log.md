@@ -99,3 +99,11 @@ La politica impedisce al service worker corrente di restituire HTML dalla propri
 **Implementazione.** Aggiunto un riquadro a tre livelli (identità, riconoscimento ampelografico, comportamento) con una transizione esplicita al capitolo successivo. Si conserva il nome dichiarato e si risolvono sinonimi/omonimi solo quando fonti adeguate lo consentono. I descrittori rimandano allo standard OIV già bibliografato.
 
 **Prevenzione delle regressioni.** Non appiattire cultivar, clone, sito o denominazione in un'unica categoria; evitare profili sensoriali deterministici associati al solo vitigno. Mantenere il blocco mobile impilato e la distinzione tra caratteristiche della pianta e composizione dell'uva.
+
+## 2026-12-09 — Repertorio fotografico progressivo dei vitigni
+
+**Decisione editoriale.** La richiesta di completezza è stata tradotta in un catalogo incrementale: il VIVC documenta circa 23.500 varietà, specie selvatiche e linee di selezione; il registro italiano comprende centinaia di voci e cambia nel tempo. La pagina dichiara apertamente che la selezione iniziale non è esaustiva e rinvia ai registri ufficiali. Ogni voce pubblicata ha una fotografia identificata dalla fonte e una scheda con autore, licenza e provenienza.
+
+**Implementazione.** Aggiunta la pagina `manuale/vitigni/` con 12 grappoli fotografati, alt text, didascalia e credito, collegata dal capitolo La vite. Le immagini con licenza Creative Commons sono mantenute localmente per rendere stabile la pubblicazione; i dettagli di attribuzione sono in `docs/media-credits.md`.
+
+**Prevenzione delle regressioni.** Non descrivere questa selezione come esaustiva. Prima di aggiungere varietà, verificare sia che la foto mostri la cultivar nominata sia la relativa licenza e attribuzione. Una foto di un vitigno coltivato in un altro territorio non è prova della sua origine o di una caratteristica enologica.
