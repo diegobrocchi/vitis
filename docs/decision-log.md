@@ -56,6 +56,16 @@ Registro sintetico delle scelte e dei problemi già affrontati. Le date sono que
 
 **Riferimento.** Commit `5578a73`.
 
+## 2026-12-09 — Richiesta versione sospesa nel gate PWA
+
+**Sintomo.** Un'installazione mobile restava su “Verifico la versione”; premere “Riprova” non avviava un nuovo controllo.
+
+**Causa.** Il fetch di `version.json` non aveva un timeout. Finché restava pendente, `versionCheckRunning` bloccava le verifiche successive, compreso il clic sul pulsante.
+
+**Correzione.** Il fetch viene interrotto dopo 10 secondi. Riprova annulla una richiesta ancora pendente e accoda un nuovo controllo dopo la sua chiusura. Se la connessione non permette la verifica, il gate rimane chiuso per non mostrare una versione potenzialmente obsoleta.
+
+**Prevenzione.** Ogni futura verifica versione deve avere timeout e retry operativo; una richiesta pendente non deve rendere il controllo irrecuperabile.
+
 ## Limite di promessa
 
 La politica impedisce al service worker corrente di restituire HTML dalla propria cache e blocca l'interfaccia se il controllo versione non riesce. Non può aggiornare un telefono scollegato né forzare un browser che non ha ancora eseguito un controllo del service worker. Descrivere sempre questo limite; non usare la parola “infallibile” per aggiornamenti web distribuiti tramite rete/CDN.

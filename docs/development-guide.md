@@ -54,6 +54,7 @@ Queste regole sono requisiti, non semplici preferenze:
 - La cache name del service worker e `public/version.json` devono essere stampati con lo stesso `GITHUB_SHA` della build.
 - La registrazione del service worker deve mantenere `updateViaCache: 'none'`; l'attivazione deve rimuovere le cache VITIS precedenti e aggiornare le finestre VITIS controllate.
 - Modifiche al worker non sostituiscono il controllo della versione della pagina: entrambi sono necessari.
+- La richiesta di verifica della versione deve avere un timeout e il pulsante Riprova deve poter sostituire una richiesta rimasta sospesa.
 
 La scelta di bloccare i contenuti offline è intenzionale: offline non si può sapere se una copia locale è l'ultima. Non reintrodurre l'accesso offline senza una decisione esplicita che accetti e descriva il rischio di contenuti precedenti.
 
