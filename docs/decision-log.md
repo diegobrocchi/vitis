@@ -10,6 +10,12 @@ Registro sintetico delle scelte e dei problemi già affrontati. Le date sono que
 
 **Verifica.** `npm run build` riuscito con la rotta statica `/manuale/la-vite/`; `git diff --check` senza errori.
 
+## 2026-12-09 — Illustrazioni per la biologia della vite
+
+**Implementazione.** Aggiunta al capitolo una tavola vettoriale originale per collegare visivamente radici, legno permanente, germogli, foglie, viticci e grappolo. Il ciclo riproduttivo biennale è sintetizzato in tre fasi illustrate con un movimento lieve.
+
+**Accessibilità e limiti.** L'immagine ha testo alternativo e didascalia; la sequenza è descritta anche in testo. Il movimento rispetta `prefers-reduced-motion`. La tavola è dichiarata schematica e non in scala, per non confonderla con una tavola botanica o una misura. Nessun video è stato incorporato perché in questo capitolo non è stato selezionato un filmato didattico necessario e verificato; ogni media futuro deve aggiungere comprensione, fonti e alternative accessibili.
+
 ## 2026-12-09 — Prima versione statica su GitHub Pages
 
 **Decisione.** Usare Astro statico e GitHub Pages, con GitHub Actions. Cloudflare non serve alla V0: non ci sono API server o funzioni dinamiche che giustifichino un secondo hosting. Il repository è `diegobrocchi/vitis`, branch `main`.

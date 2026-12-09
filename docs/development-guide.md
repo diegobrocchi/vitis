@@ -19,6 +19,7 @@ src/layouts/                 Layout e controlli globali, incluso il controllo ve
 src/pages/                   Pagine Astro statiche
 src/pages/manuale/           Capitoli del manuale e pagina indice
 public/manifest.webmanifest   Metadati installazione PWA
+public/illustrazioni/         Illustrazioni originali SVG
 public/service-worker.js      Cache degli asset immutabili e richieste di rete
 public/version.json           Identificatore di sviluppo; il workflow lo sostituisce in build
 .github/workflows/deploy.yml  Build e pubblicazione su GitHub Pages
@@ -76,7 +77,10 @@ Non dichiarare una verifica non eseguita. Se la verifica remota non è disponibi
 - Preferisci fonti primarie, istituzionali o universitarie; indica quando una fonte tratta un contesto locale e non generalizzarne i valori.
 - Distingui fatti, spiegazioni introduttive e limiti. Non inserire misure o intervalli senza matrice, metodo, condizioni e fonte.
 - Usa elementi HTML semantici, titoli gerarchici, collegamenti descrittivi e testi comprensibili senza elementi grafici o interattivi.
+- Aggiungi immagini e animazioni solo quando chiariscono un concetto; fornisci testo alternativo, didascalia e una spiegazione testuale equivalente. Rispetta `prefers-reduced-motion`; ogni video deve avere sottotitoli o trascrizione e indicare la fonte.
+- Aggiungi immagini e animazioni solo quando chiariscono un concetto; fornisci testo alternativo, didascalia e una spiegazione testuale equivalente. Rispetta `prefers-reduced-motion`; ogni video deve avere sottotitoli o trascrizione e indicare la fonte.
 - Il capitolo iniziale è `src/pages/manuale/la-vite.astro`; aggiungendo un capitolo, collegalo anche all'indice `src/pages/manuale/index.astro`.
+- Le illustrazioni locali vivono in `public/illustrazioni/`; trattale come schemi didattici se non rappresentano misure o morfologia in scala.
 
 ## Pubblicazione
 
