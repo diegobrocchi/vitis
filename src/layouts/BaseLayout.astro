@@ -1,14 +1,17 @@
 ---
 const { title = 'VITIS — Scienza del vino', description = 'Capire il vino attraverso le variabili che lo generano.' } = Astro.props;
 const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
+const buildId = import.meta.env.PUBLIC_BUILD_ID || 'development';
 ---
 <!doctype html>
 <html lang="it">
   <head>
+    <script is:inline>document.documentElement.classList.add('vitis-checking');</script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#173a32" />
     <meta name="description" content={description} />
+    <meta name="vitis-build-id" content={buildId} />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="VITIS" />
     <link rel="manifest" href={`${base}manifest.webmanifest`} />
@@ -29,15 +32,77 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
       <ol id="install-steps"></ol>
       <button class="install-confirm" id="install-confirm" type="button">Ho capito</button>
     </dialog>
-    <script is:inline define:vars={{ base }}>
+    <section class="freshness-gate" id="freshness-gate" role="alert" aria-live="assertive" hidden>
+      <div>
+        <div class="eyebrow">VITIS · VERSIONE AGGIORNATA</div>
+        <h1>Verifico la versione</h1>
+        <p id="freshness-message">Controllo che questa sia l’ultima versione disponibile.</p>
+        <button id="freshness-retry" type="button">Riprova</button>
+      </div>
+    </section>
+    <script is:inline define:vars={{ base, buildId }}>
       const installButton = document.querySelector('[data-pwa-install]');
       const installDialog = document.querySelector('#install-dialog');
       const installMessage = document.querySelector('#install-message');
       const installSteps = document.querySelector('#install-steps');
+      const freshnessGate = document.querySelector('#freshness-gate');
+      const freshnessMessage = document.querySelector('#freshness-message');
       let installPrompt;
+      let versionCheckRunning = false;
 
       const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
       const isAppleMobile = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+      function showFreshnessGate(message) {
+        document.documentElement.classList.add('vitis-checking');
+        freshnessMessage.textContent = message;
+        freshnessGate.hidden = false;
+      }
+
+      async function verifyLatestBuild() {
+        if (versionCheckRunning) return;
+        versionCheckRunning = true;
+        try {
+          if (!navigator.onLine) throw new Error('offline');
+          const response = await fetch(`${base}version.json?check=${Date.now()}`, { cache: 'no-store' });
+          if (!response.ok) throw new Error('version check failed');
+          const latest = (await response.json()).buildId;
+          if (!latest) throw new Error('missing build id');
+
+          if (latest !== buildId) {
+            showFreshnessGate('È disponibile una nuova versione. Aggiorno VITIS…');
+            const currentUrl = new URL(location.href);
+            if (currentUrl.searchParams.get('vitis-build') !== latest) {
+              currentUrl.searchParams.set('vitis-build', latest);
+              location.replace(currentUrl.href);
+            } else {
+              setTimeout(() => location.reload(), 5000);
+            }
+            return;
+          }
+
+          freshnessGate.hidden = true;
+          document.documentElement.classList.remove('vitis-checking');
+        } catch {
+          showFreshnessGate('Connessione assente: per non mostrarti una versione non aggiornata, VITIS resta in attesa di rete.');
+        } finally {
+          versionCheckRunning = false;
+        }
+      }
+
+      document.querySelector('#freshness-retry').addEventListener('click', verifyLatestBuild);
+      window.addEventListener('online', verifyLatestBuild);
+      window.addEventListener('offline', () => showFreshnessGate('Connessione assente: per non mostrarti una versione non aggiornata, VITIS resta in attesa di rete.'));
+      window.addEventListener('pageshow', (event) => {
+        if (event.persisted) {
+          showFreshnessGate('Controllo la versione aggiornata…');
+          verifyLatestBuild();
+        }
+      });
+      verifyLatestBuild();
+      setInterval(() => {
+        if (document.visibilityState === 'visible') verifyLatestBuild();
+      }, 30000);
 
       if (installButton) {
         installButton.hidden = false;
@@ -88,7 +153,17 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
       }
 
       if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => navigator.serviceWorker.register(`${base}service-worker.js`));
+        let registration;
+        window.addEventListener('load', async () => {
+          registration = await navigator.serviceWorker.register(`${base}service-worker.js`, { updateViaCache: 'none' });
+          registration.update().catch(() => {});
+          document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+              registration.update().catch(() => {});
+              verifyLatestBuild();
+            }
+          });
+        });
       }
     </script>
   </body>
@@ -110,4 +185,12 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
   .install-cta { font: 12px 'DM Sans', sans-serif; cursor: pointer; }
   .install-cta:disabled { opacity: .7; cursor: default; }
   .install-cta[hidden] { display: none; }
+  html.vitis-checking body > :not(#freshness-gate) { visibility: hidden !important; }
+  .freshness-gate[hidden] { display: none; }
+  .freshness-gate:not([hidden]) { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; padding: 24px; background: #f4f3ec; text-align: center; }
+  .freshness-gate > div { max-width: 440px; }
+  .freshness-gate .eyebrow { font: 10px 'DM Mono', monospace; letter-spacing: .13em; color: #71805c; }
+  .freshness-gate h1 { margin: 16px 0 10px; color: #263b30; font: 500 30px 'Playfair Display', serif; }
+  .freshness-gate p { color: #69736b; font: 14px/1.7 'DM Sans', sans-serif; }
+  #freshness-retry { margin-top: 12px; padding: 12px 18px; border: 0; background: #234437; color: #f6f4eb; font: 600 12px 'DM Sans', sans-serif; cursor: pointer; }
 </style>

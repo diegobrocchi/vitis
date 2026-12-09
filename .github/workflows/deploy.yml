@@ -29,8 +29,14 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Stamp deployed version
+        run: |
+          echo "{\"buildId\":\"${GITHUB_SHA}\"}" > public/version.json
+          sed -i "s/__VITIS_BUILD_ID__/${GITHUB_SHA}/g" public/service-worker.js
       - name: Build
         run: npm run build
+        env:
+          PUBLIC_BUILD_ID: ${{ github.sha }}
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:

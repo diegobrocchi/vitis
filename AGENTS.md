@@ -13,6 +13,7 @@ VITIS è un progetto editoriale e software per spiegare il vino attraverso entit
 - Usa identificatori stabili e riferimenti espliciti. Evita duplicati causati da sinonimi o varianti ortografiche.
 - Mantieni separati contenuti editoriali, dati strutturati e logica dell'applicazione.
 - Segui l'architettura Astro e GitHub Pages adottata per la V0; Cloudflare Workers Static Assets, Workbox, Cytoscape.js e Pagefind sono opzioni per fasi successive, da introdurre solo con una necessità concreta e documentata.
+- Non servire mai pagine o contenuti dalla Cache API come fallback offline. I documenti e l'identificatore di build devono arrivare dalla rete; se la versione non si può verificare, l'interfaccia deve restare bloccata invece di mostrare contenuti forse obsoleti.
 - Progetta interfacce accessibili, responsive e comprensibili anche senza grafo interattivo.
 - Non inserire segreti, credenziali o dati personali nei file versionati.
 

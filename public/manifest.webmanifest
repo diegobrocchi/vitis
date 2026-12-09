@@ -1,7 +1,7 @@
 {
   "name": "VITIS — Scienza del vino",
   "short_name": "VITIS",
-  "description": "Una guida scientifica per capire il vino dalle sue variabili fondamentali.",
+  "description": "Una guida scientifica per capire il vino dalle sue variabili fondamentali. Richiede una connessione per verificare gli aggiornamenti.",
   "lang": "it",
   "start_url": "./",
   "scope": "./",

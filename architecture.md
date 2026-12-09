@@ -8,7 +8,7 @@
 - **Versionamento:** GitHub, con modifiche e revisioni tracciate.
 - **Qualità continua:** GitHub Actions per compilazione e controlli automatici.
 - **Hosting V0:** GitHub Pages per il sito statico. Cloudflare Workers Static Assets resta un'opzione se serviranno funzioni dinamiche, controlli al bordo o un deployment non coperto da Pages.
-- **Offline V0:** service worker con cache app shell e pagine statiche; valutare Workbox quando crescono contenuti e strategie di aggiornamento.
+- **Freschezza V0:** pagine e versione sono network-only; si mettono in cache soltanto asset Astro content-hash. Se la rete manca, l'app non mostra contenuti salvati.
 - **Grafi:** Cytoscape.js per visualizzazioni interattive delle relazioni.
 - **Ricerca:** Pagefind per l'indice del contenuto pubblicato.
 
@@ -36,9 +36,11 @@ La struttura è indicativa e può essere adeguata allo starter Astro scelto, man
 3. GitHub Actions esegue validazione e build.
 4. Una modifica approvata sul ramo `main` attiva il deployment su GitHub Pages tramite GitHub Actions.
 
-## Esperienza offline
+## Aggiornamenti e cache
 
-Workbox deve rendere disponibili le rotte e gli asset essenziali già visitati o inclusi nel precache. Le pagine devono funzionare senza connessione per quanto consentito dai dati statici; le funzioni che richiedono rete devono indicarlo chiaramente. La strategia di aggiornamento della cache deve evitare di lasciare l'utente con contenuti obsoleti senza segnalazione.
+Le navigazioni HTML e `version.json` passano direttamente alla rete con `cache: no-store`; non esiste un fallback HTML nella Cache API. Gli asset sotto `/_astro/` sono riutilizzabili solo quando il nome contiene l'hash del contenuto. A ogni pubblicazione il workflow incorpora lo SHA del commit nel service worker e in `version.json`. La registrazione usa `updateViaCache: none`, richiede un controllo all'avvio e al ritorno in primo piano e aggiorna le pagine aperte quando rileva una nuova versione.
+
+Se la rete non è disponibile o non è possibile verificare `version.json`, l'app nasconde i contenuti e chiede di riconnettersi. L'accesso offline ai contenuti non è supportato: servire una copia offline implicherebbe accettare che possa essere precedente alla versione pubblicata.
 
 ## Ricerca e grafi
 

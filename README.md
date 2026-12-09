@@ -29,9 +29,11 @@ La build statica viene generata in `dist/`.
 
 La configurazione Astro ricava automaticamente il percorso base dal nome del repository, quindi funziona sia per un sito `utente.github.io` sia per un progetto `utente.github.io/nome-repository/`.
 
-## PWA e modalità offline
+## PWA e aggiornamenti
 
-Il manifest e il service worker sono in `public/`. La prima visita richiede una connessione; dopo il caricamento iniziale, la home e il manuale introduttivo vengono conservati nella cache e possono essere riaperti offline. La cache si aggiorna quando la rete è disponibile.
+Il manifest e il service worker sono in `public/`. Le pagine HTML e il file `version.json` vengono sempre richiesti alla rete; il service worker non restituisce pagine salvate come fallback. In assenza di rete, VITIS mostra un messaggio e non visualizza contenuti potenzialmente vecchi. Solo gli asset Astro con nome content-hash vengono conservati in cache.
+
+Ogni build pubblicata porta l'identificatore del commit. L'app lo confronta con `version.json` all'avvio, al ritorno in primo piano e ogni 30 secondi mentre è aperta; se trova una build più recente, la ricarica. Il service worker verifica gli aggiornamenti senza usare la cache HTTP e riapre i client VITIS quando si attiva una nuova build.
 
 Il pulsante **Installa app** avvia il prompt nativo nei browser compatibili. Su iPhone e iPad mostra i passaggi per usare **Condividi → Aggiungi alla schermata Home**, perché Safari non espone un prompt di installazione richiamabile dal sito.
 
