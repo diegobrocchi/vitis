@@ -1,0 +1,14 @@
+{
+  "name": "VITIS — Scienza del vino",
+  "short_name": "VITIS",
+  "description": "Una guida scientifica per capire il vino dalle sue variabili fondamentali.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f3ec",
+  "theme_color": "#173a32",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

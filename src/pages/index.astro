@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
+const stages = [
+  { n: '01', title: 'La vite', text: 'Specie, genetica, fisiologia e ambiente.', tag: 'BIOLOGIA' },
+  { n: '02', title: "L'uva", text: 'Maturazione, zuccheri, acidi e precursori.', tag: 'COMPOSIZIONE' },
+  { n: '03', title: 'La trasformazione', text: 'Fermentazione, macerazione e affinamento.', tag: 'PROCESSI' },
+  { n: '04', title: 'Il vino', text: 'Proprietà chimiche, fisiche e sensoriali.', tag: 'RISULTATO' },
+];
+---
+<BaseLayout>
+  <div class="page-frame">
+    <header class="topbar">
+      <a class="brand" href={base} aria-label="VITIS, home"><span class="brand-mark">V</span><span>VITIS<span class="brand-period">.</span></span></a>
+      <nav aria-label="Navigazione principale"><a class="active" href={base}>Esplora</a><a href={`${base}manuale/`}>Manuale</a><a href="#metodo">Il metodo</a></nav>
+      <a class="top-cta" href={`${base}manuale/`}>Inizia a studiare <span>↗</span></a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="dot"></span> ATLANTE SCIENTIFICO DEL VINO <span class="edition">V. 0.1</span></div>
+          <h1>Capire il vino,<br /><em>partendo dalle cause.</em></h1>
+          <p class="intro">Una guida per orientarsi tra vitigni, molecole e trasformazioni. Meno etichette da memorizzare, più relazioni da capire.</p>
+          <div class="hero-actions"><a class="button primary" href={`${base}manuale/`}>Esplora il percorso <span>→</span></a><a class="text-link" href="#metodo">Scopri il metodo <span>↓</span></a></div>
+          <div class="hero-note"><span class="note-icon">✳</span><span>Un modello, molte interpretazioni.<br /><strong>Dalla vite al calice.</strong></span></div>
+        </div>
+        <div class="hero-art" aria-label="Illustrazione botanica di un grappolo d'uva" role="img">
+          <div class="art-label label-top">FIG. 01 <span>VITIS VINIFERA</span></div>
+          <svg class="grape-art" viewBox="0 0 520 580" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M245 190C245 127 280 69 345 29M250 166C217 101 174 72 116 66M250 172C302 112 369 104 427 117" stroke="#58715B" stroke-width="3" stroke-linecap="round"/>
+            <path d="M338 34C365 16 387 18 399 27C375 30 360 41 348 59M120 68C93 48 73 49 58 57C82 60 99 70 111 88M419 119C445 102 466 106 480 117C455 116 440 128 429 145" stroke="#58715B" stroke-width="2" stroke-linecap="round"/>
+            <path d="M244 188C198 155 151 157 128 187C164 188 190 205 210 235C174 223 139 239 129 269C160 259 191 270 213 294C180 291 153 312 153 342C179 324 205 326 226 342" fill="#87966E" stroke="#405C49" stroke-width="2"/>
+            <path d="M252 178C282 132 330 117 363 136C332 149 315 171 307 204C340 181 377 186 393 212C360 207 331 220 310 247C348 237 378 255 382 284C354 267 327 270 302 287" fill="#a2aa7c" stroke="#405C49" stroke-width="2"/>
+            <path d="M248 188L221 335M249 185L328 138M220 235L166 189M213 294L159 268M307 204L363 147M310 247L380 213" stroke="#405C49" stroke-width="1.5" opacity=".8"/>
+            <path d="M247 185C240 220 250 250 268 278" stroke="#405C49" stroke-width="2"/>
+            <g fill="#603d4a" stroke="#f4f0e2" stroke-width="2">
+              <circle cx="258" cy="285" r="27"/><circle cx="298" cy="293" r="28"/><circle cx="222" cy="310" r="27"/><circle cx="262" cy="323" r="29"/><circle cx="303" cy="333" r="26"/><circle cx="190" cy="345" r="25"/><circle cx="232" cy="363" r="28"/><circle cx="274" cy="373" r="27"/><circle cx="311" cy="374" r="23"/><circle cx="210" cy="399" r="25"/><circle cx="251" cy="414" r="27"/><circle cx="289" cy="412" r="23"/><circle cx="232" cy="447" r="23"/><circle cx="269" cy="449" r="21"/><circle cx="250" cy="482" r="17"/>
+            </g>
+            <g fill="#a76c73" opacity=".85"><circle cx="250" cy="276" r="6"/><circle cx="290" cy="284" r="6"/><circle cx="214" cy="301" r="6"/><circle cx="254" cy="313" r="7"/><circle cx="295" cy="325" r="6"/><circle cx="182" cy="337" r="6"/><circle cx="224" cy="353" r="7"/><circle cx="266" cy="364" r="6"/><circle cx="204" cy="390" r="6"/><circle cx="245" cy="405" r="7"/><circle cx="226" cy="438" r="6"/></g>
+            <path d="M149 503H371M167 515H353" stroke="#a4a28d" stroke-width="1"/>
+          </svg>
+          <div class="art-caption"><span>UVA · STRUTTURA · PROCESSO</span><span class="caption-number">01 / 04</span></div>
+        </div>
+      </section>
+
+      <section class="path-section" id="metodo">
+        <div class="section-heading"><div><div class="eyebrow muted">UN PERCORSO, QUATTRO PASSAGGI</div><h2>Dal vivente al <em>percepito.</em></h2></div><p>Ogni calice è il risultato di una catena di cause. Seguiamola a ritroso, un passaggio alla volta.</p></div>
+        <div class="stage-grid">
+          {stages.map((stage, index) => <a class="stage-card" href={`${base}manuale/#${index + 1}`}><div class="stage-top"><span>{stage.n}</span><span class="stage-tag">{stage.tag}</span></div><h3>{stage.title}</h3><p>{stage.text}</p><span class="stage-arrow">↗</span></a>)}
+        </div>
+      </section>
+
+      <section class="principle"><div class="principle-symbol">∿</div><div><div class="eyebrow muted">IL PRINCIPIO GUIDA</div><p>Il modello migliore non divide il mondo in più categorie: <em>spiega più fenomeni con meno variabili.</em></p></div><a href={`${base}manuale/`} aria-label="Leggi il manuale">→</a></section>
+    </main>
+    <footer><a class="brand footer-brand" href={base}><span class="brand-mark">V</span><span>VITIS<span class="brand-period">.</span></span></a><span>Un atlante in costruzione <i>·</i> Scienza, con curiosità.</span><a href="#metodo">Torna su ↑</a></footer>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-frame{max-width:1440px;margin:auto;padding:0 6.1%}.topbar{height:88px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #deded2}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:19px;font-weight:700;letter-spacing:.13em}.brand-mark{display:grid;place-items:center;width:30px;height:30px;border:1px solid #47634b;color:#47634b;font-family:'Playfair Display',serif;font-size:18px;font-weight:500;letter-spacing:0}.brand-period{color:#8e573d}.topbar nav{display:flex;gap:38px;height:100%;align-items:center}.topbar nav a,.top-cta,footer>a:last-child{font-size:12px;text-decoration:none;color:#69736b}.topbar nav a.active{color:#283b30;position:relative}.topbar nav a.active:after{content:'';position:absolute;bottom:-34px;left:0;right:0;height:2px;background:#765343}.top-cta{color:#304737;border:1px solid #c9cbbd;padding:11px 15px}.top-cta span{margin-left:12px}.hero{display:grid;grid-template-columns:1fr .94fr;gap:7%;min-height:555px;padding:66px 0 58px;align-items:center}.hero-copy{padding:10px 0 0}.eyebrow{display:flex;align-items:center;gap:9px;font:10px 'DM Mono',monospace;letter-spacing:.13em;color:#47644d}.dot{width:7px;height:7px;background:#8b9b66;border-radius:50%}.edition{border-left:1px solid #c8c8b9;padding-left:9px;color:#97988a}.hero h1{font:500 clamp(43px,5vw,68px)/1.07 'Playfair Display',serif;letter-spacing:-.045em;margin:28px 0 18px;color:#20372c}.hero h1 em,h2 em,.principle p em{font-weight:500;color:#75825e}.intro{max-width:440px;color:#69736b;font-size:15px;line-height:1.75}.hero-actions{display:flex;align-items:center;gap:25px;margin-top:30px}.button{display:inline-flex;align-items:center;gap:20px;text-decoration:none;font-size:12px;font-weight:600}.button.primary{background:#234437;color:#f6f4eb;padding:15px 19px}.button.primary span{font-size:16px}.text-link{font-size:12px;text-decoration:none;color:#50634f}.text-link span{padding-left:7px}.hero-note{display:flex;align-items:center;gap:12px;margin-top:42px;font-size:10px;line-height:1.6;color:#788078}.hero-note strong{color:#3f5043;font-weight:600}.note-icon{font-size:23px;color:#9c7357}.hero-art{height:442px;position:relative;background:#eae9de;overflow:hidden;display:grid;place-items:center}.hero-art:before,.hero-art:after{content:'';position:absolute;border:1px solid #d5d5c8;border-radius:50%;width:410px;height:410px}.hero-art:after{width:325px;height:325px}.art-label{position:absolute;z-index:1;left:24px;top:21px;font:9px 'DM Mono',monospace;letter-spacing:.1em;color:#7a8175}.art-label span{margin-left:12px;color:#a0a092}.grape-art{height:92%;width:auto;z-index:1;filter:drop-shadow(0 11px 11px #5a494012)}.art-caption{position:absolute;z-index:2;bottom:18px;left:24px;right:24px;display:flex;justify-content:space-between;font:9px 'DM Mono',monospace;letter-spacing:.07em;color:#72796e}.caption-number{color:#a09e8e}.path-section{border-top:1px solid #deded2;padding:37px 0 45px}.section-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:23px}.muted{color:#858a7d}.section-heading h2{font:500 32px 'Playfair Display',serif;letter-spacing:-.025em;margin:10px 0 0;color:#273d31}.section-heading p{max-width:310px;margin:0 0 3px;color:#7c8178;font-size:11px;line-height:1.7}.stage-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #dcdccf}.stage-card{min-height:145px;padding:17px 18px 15px;position:relative;text-decoration:none;border-right:1px solid #dcdccf;transition:background .2s}.stage-card:last-child{border:0}.stage-card:hover{background:#eeeee5}.stage-top{display:flex;justify-content:space-between;align-items:center;font:10px 'DM Mono',monospace;color:#8a8c7f}.stage-tag{font-size:8px;letter-spacing:.08em;color:#8a917d}.stage-card h3{margin:19px 0 5px;color:#2f4538;font:500 18px 'Playfair Display',serif}.stage-card p{margin:0;color:#83877e;font-size:10px}.stage-arrow{position:absolute;right:18px;bottom:14px;color:#87916c}.principle{display:grid;grid-template-columns:52px 1fr 30px;gap:18px;align-items:center;border-top:1px solid #deded2;padding:25px 0 27px}.principle-symbol{font:42px 'Playfair Display',serif;color:#957458}.principle p{margin:7px 0 0;max-width:710px;color:#334439;font:500 19px/1.45 'Playfair Display',serif}.principle>a{font-size:21px;color:#65734e;text-decoration:none}footer{min-height:69px;border-top:1px solid #deded2;display:flex;align-items:center;justify-content:space-between}.footer-brand{font-size:14px}footer .brand-mark{width:23px;height:23px;font-size:14px}footer>span{font-size:10px;color:#8b8d82}footer i{font-style:normal;color:#a77b5e;margin:0 4px}footer>a:last-child{font-size:10px}
+  @media(max-width:850px){.page-frame{padding:0 5%}.topbar{height:72px}.topbar nav{gap:20px}.hero{gap:4%;min-height:490px;padding:48px 0}.hero-art{height:390px}.hero h1{font-size:50px}.section-heading p{max-width:250px}}
+  @media(max-width:620px){.page-frame{padding:0 20px}.topbar{height:66px}.topbar nav{display:none}.top-cta{padding:9px 10px;font-size:10px}.hero{grid-template-columns:1fr;gap:28px;padding:42px 0 38px}.hero h1{font-size:47px;margin-top:22px}.intro{font-size:14px}.hero-note{margin-top:27px}.hero-art{height:min(390px,105vw);grid-row:1}.grape-art{height:100%}.section-heading{display:block}.section-heading h2{font-size:29px}.section-heading p{margin-top:12px}.stage-grid{grid-template-columns:1fr 1fr}.stage-card{min-height:140px;border-bottom:1px solid #dcdccf}.stage-card:nth-child(2){border-right:0}.stage-card:nth-child(3),.stage-card:nth-child(4){border-bottom:0}.stage-card h3{font-size:16px}.principle{grid-template-columns:35px 1fr 20px;gap:12px}.principle-symbol{font-size:32px}.principle p{font-size:16px}footer{gap:12px;flex-wrap:wrap;padding:16px 0}footer>span{order:3;width:100%}}
+</style>
