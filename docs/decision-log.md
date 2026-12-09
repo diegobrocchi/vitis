@@ -2,6 +2,14 @@
 
 Registro sintetico delle scelte e dei problemi già affrontati. Le date sono quelle delle modifiche pubblicate.
 
+## 2026-12-09 — Primo capitolo: biologia della vite
+
+**Contenuto.** Creato il capitolo didattico “La vite” e collegato dall'indice del manuale. Il percorso distingue genere, specie e cultivar, descrive l'architettura perenne, i germogli e le gemme, poi spiega la successione fenologica e il ciclo riproduttivo che integra due stagioni.
+
+**Fonti e limiti.** Le affermazioni sono richiamate nel testo e ricondotte a Kew, OIV, University of Minnesota Extension, New Mexico State University e Cornell. I dati climatici locali della guida del New Mexico sono esplicitamente marcati come non generalizzabili. Il capitolo resta introduttivo e non fornisce indicazioni agronomiche quantitative.
+
+**Verifica.** `npm run build` riuscito con la rotta statica `/manuale/la-vite/`; `git diff --check` senza errori.
+
 ## 2026-12-09 — Prima versione statica su GitHub Pages
 
 **Decisione.** Usare Astro statico e GitHub Pages, con GitHub Actions. Cloudflare non serve alla V0: non ci sono API server o funzioni dinamiche che giustifichino un secondo hosting. Il repository è `diegobrocchi/vitis`, branch `main`.

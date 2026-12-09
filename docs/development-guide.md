@@ -17,6 +17,7 @@ Se una modifica contraddice una decisione registrata, non applicarla in silenzio
 ```text
 src/layouts/                 Layout e controlli globali, incluso il controllo versione
 src/pages/                   Pagine Astro statiche
+src/pages/manuale/           Capitoli del manuale e pagina indice
 public/manifest.webmanifest   Metadati installazione PWA
 public/service-worker.js      Cache degli asset immutabili e richieste di rete
 public/version.json           Identificatore di sviluppo; il workflow lo sostituisce in build
@@ -66,6 +67,15 @@ La scelta di bloccare i contenuti offline è intenzionale: offline non si può s
 6. Dopo un push, verifica il risultato della run e il sito pubblicato. Una build verde da sola non prova che Pages stia servendo l'artefatto atteso.
 
 Non dichiarare una verifica non eseguita. Se la verifica remota non è disponibile, indica il limite e lascia istruzioni riproducibili.
+
+## Contributi al manuale
+
+- Mantieni la progressione causale del percorso: organismo e ambiente, uva, trasformazioni, vino e percezione.
+- Collega le affermazioni verificabili a riferimenti bibliografici vicini nel testo e descrivi le fonti in fondo al capitolo.
+- Preferisci fonti primarie, istituzionali o universitarie; indica quando una fonte tratta un contesto locale e non generalizzarne i valori.
+- Distingui fatti, spiegazioni introduttive e limiti. Non inserire misure o intervalli senza matrice, metodo, condizioni e fonte.
+- Usa elementi HTML semantici, titoli gerarchici, collegamenti descrittivi e testi comprensibili senza elementi grafici o interattivi.
+- Il capitolo iniziale è `src/pages/manuale/la-vite.astro`; aggiungendo un capitolo, collegalo anche all'indice `src/pages/manuale/index.astro`.
 
 ## Pubblicazione
 
