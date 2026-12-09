@@ -91,3 +91,11 @@ Registro sintetico delle scelte e dei problemi già affrontati. Le date sono que
 ## Limite di promessa
 
 La politica impedisce al service worker corrente di restituire HTML dalla propria cache e blocca l'interfaccia se il controllo versione non riesce. Non può aggiornare un telefono scollegato né forzare un browser che non ha ancora eseguito un controllo del service worker. Descrivere sempre questo limite; non usare la parola “infallibile” per aggiornamenti web distribuiti tramite rete/CDN.
+
+## 2026-12-09 — Vitigni nel capitolo La vite
+
+**Decisione editoriale.** La vite tratta l'identità della cultivar e i caratteri della pianta; il capitolo L'uva tratterà composizione e proprietà dell'acino. Il nome varietale è un punto di collegamento utile per leggere un'etichetta, ma non basta a predire il vino: maturazione, ambiente, annata e pratiche colturali contribuiscono al risultato.
+
+**Implementazione.** Aggiunto un riquadro a tre livelli (identità, riconoscimento ampelografico, comportamento) con una transizione esplicita al capitolo successivo. Si conserva il nome dichiarato e si risolvono sinonimi/omonimi solo quando fonti adeguate lo consentono. I descrittori rimandano allo standard OIV già bibliografato.
+
+**Prevenzione delle regressioni.** Non appiattire cultivar, clone, sito o denominazione in un'unica categoria; evitare profili sensoriali deterministici associati al solo vitigno. Mantenere il blocco mobile impilato e la distinzione tra caratteristiche della pianta e composizione dell'uva.
