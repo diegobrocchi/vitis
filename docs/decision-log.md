@@ -24,6 +24,14 @@ Registro sintetico delle scelte e dei problemi già affrontati. Le date sono que
 
 **Limite causale.** L'etichetta non prova da sola la parcella, la quota o le pratiche adottate. Gli effetti di altitudine e gestione dipendono da cultivar, annata, suolo, clima e altre variabili; non dedurre una causa singola da correlazioni o descrizioni d'etichetta. Vedere `data-model.md` per la forma dei record e le relazioni.
 
+## 2026-12-09 — Fotografie per confrontare contesti e pratiche
+
+**Implementazione.** Aggiunte tre fotografie al capitolo “La vite”: vigneto terrazzato in Valtellina, lavoro manuale tra filari e potatura su tralci sostenuti da fili. Le immagini interrompono la spiegazione testuale e accompagnano i concetti di sito e gestione della vite.
+
+**Attribuzione.** Autori e licenze Creative Commons sono riportati nelle didascalie e in `docs/media-credits.md`. Le foto illustrano esempi localizzati; non dimostrano da sole effetti sul vino e non sostituiscono misure di quota, clima o pratiche specifiche.
+
+**Verifica.** File immagini ispezionati localmente; build Astro riuscita con base `/vitis/`; controllati i tre tag immagine, testi alternativi, attribuzioni, licenze e copia degli asset nella build statica.
+
 ## 2026-12-09 — Prima versione statica su GitHub Pages
 
 **Decisione.** Usare Astro statico e GitHub Pages, con GitHub Actions. Cloudflare non serve alla V0: non ci sono API server o funzioni dinamiche che giustifichino un secondo hosting. Il repository è `diegobrocchi/vitis`, branch `main`.

@@ -20,6 +20,7 @@ src/pages/                   Pagine Astro statiche
 src/pages/manuale/           Capitoli del manuale e pagina indice
 public/manifest.webmanifest   Metadati installazione PWA
 public/illustrazioni/         Illustrazioni originali SVG
+public/foto/                  Fotografie con attribuzione e licenza
 public/service-worker.js      Cache degli asset immutabili e richieste di rete
 public/version.json           Identificatore di sviluppo; il workflow lo sostituisce in build
 .github/workflows/deploy.yml  Build e pubblicazione su GitHub Pages
@@ -83,6 +84,7 @@ Non dichiarare una verifica non eseguita. Se la verifica remota non è disponibi
 - Aggiungi immagini e animazioni solo quando chiariscono un concetto; fornisci testo alternativo, didascalia e una spiegazione testuale equivalente. Rispetta `prefers-reduced-motion`; ogni video deve avere sottotitoli o trascrizione e indicare la fonte.
 - Il capitolo iniziale è `src/pages/manuale/la-vite.astro`; aggiungendo un capitolo, collegalo anche all'indice `src/pages/manuale/index.astro`.
 - Le illustrazioni locali vivono in `public/illustrazioni/`; trattale come schemi didattici se non rappresentano misure o morfologia in scala.
+- Le foto riusate devono avere licenza verificata, attribuzione visibile vicino all'immagine e voce in `docs/media-credits.md`; usale per mostrare contesti e pratiche, non come prova di effetti sul vino.
 
 ## Pubblicazione
 

@@ -64,6 +64,20 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
       <section class="lesson" aria-labelledby="etichetta-vite">
         <p class="section-number">05 / DALL'ETICHETTA AL VIGNETO</p><h2 id="etichetta-vite">Dove cresce la vite e come viene coltivata</h2>
         <p>Per spiegare perché due vini cambiano, il nome del vitigno è solo uno dei riferimenti. Occorre collegarlo al luogo in cui l'uva è cresciuta, alle condizioni di quella stagione e alle pratiche davvero documentate. La posizione geografica e l'altitudine possono essere associate a differenze di temperatura, radiazione, disponibilità idrica e fenologia, ma gli effetti dipendono anche da cultivar, suolo, annata e altri fattori. Le ricerche sull'altitudine riportano risultati variabili e segnalano che spesso non è possibile isolare il suo effetto da quello delle variabili correlate.<sup><a href="#fonte-6" aria-label="Fonte 6">[6]</a></sup></p>
+        <div class="photo-grid" aria-label="Esempi fotografici di sito e pratiche colturali">
+          <figure class="photo-card">
+            <img src={`${base}foto/vigneto-terrazzato-valtellina.jpg`} alt="Vigneto terrazzato che segue un ripido versante in Valtellina." width="960" height="1280" loading="lazy" />
+            <figcaption><strong>Il sito</strong><span>Terrazze e pendenza rendono visibile il paesaggio. La foto non fornisce la quota del vigneto.</span><small>Foto <a href="https://commons.wikimedia.org/wiki/File:Vigna_Verticale_in_Valtellina.jpg">Cookligan / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src={`${base}foto/vite-coltivazione-manuale.jpg`} alt="Persona al lavoro in un vigneto della Valtellina tra viti sostenute da pali singoli." width="800" height="600" loading="lazy" />
+            <figcaption><strong>La coltivazione</strong><span>Il sostegno e la disposizione delle viti sono scelte osservabili, da collegare alla parcella e al periodo documentati.</span><small>Foto <a href="https://commons.wikimedia.org/wiki/File:Valtellina_vineyard_hand_worked.jpg">Franco Folini / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></small></figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src={`${base}foto/potatura-vite.jpg`} alt="Viticoltore pota i tralci di una vite legata a fili di sostegno." width="960" height="640" loading="lazy" />
+            <figcaption><strong>La potatura</strong><span>La foto mostra un intervento sui tralci; il suo effetto dipende da sistema di allevamento, cultivar, sito e momento.</span><small>Foto <a href="https://commons.wikimedia.org/wiki/File:Example_of_grapevine_pruning.jpg">Mark Smith / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></small></figcaption>
+          </figure>
+        </div>
         <p>La gestione della chioma — per esempio disposizione dei germogli, potatura e rimozione delle foglie — modifica l'esposizione e il microclima intorno ai grappoli. Anche qui non esiste una tecnica migliore in assoluto: l'effetto dipende dal vigore della vite, dal sito, dal clima e dal momento dell'intervento.<sup><a href="#fonte-7" aria-label="Fonte 7">[7]</a></sup></p>
         <dl class="terms site-record">
           <div><dt>Zona e denominazione</dt><dd>Registrare il termine esatto in etichetta e risolverlo separatamente in luogo geografico o categoria normativa, quando le fonti lo consentono.</dd></div>
@@ -96,6 +110,7 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
   @media(max-width:620px){.page-frame{padding:0 20px}.topbar{height:66px}.topbar nav{display:none}main{margin:38px auto 55px}.key-idea{grid-template-columns:1fr;gap:8px;padding:19px}.terms{grid-template-columns:1fr}.cycle{grid-template-columns:repeat(2,1fr)}.cycle li{padding:13px 10px 13px 0;border-bottom:1px solid #e1e1d7}.year-figure{padding:18px 14px}.year-panels{grid-template-columns:1fr;gap:8px}.year-panel{min-height:0;padding:15px}.year-tag{margin-bottom:8px}.year-flow{margin-right:22px;margin-left:22px}.lesson h2{font-size:27px}.chapter-nav{font-size:11px}footer>span{display:none}}
 </style>
 <style>
-  .label-limit{padding:13px 16px;border-left:2px solid #a27958;background:#f0eee6;color:#596258;font-size:12px;line-height:1.7}.label-limit strong{color:#344a3a}.site-record{margin-top:22px}
+  .label-limit{padding:13px 16px;border-left:2px solid #a27958;background:#f0eee6;color:#596258;font-size:12px;line-height:1.7}.label-limit strong{color:#344a3a}.site-record{margin-top:22px}.photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:26px 0}.photo-card{min-width:0;margin:0;background:#eeede4}.photo-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center}.photo-card:first-child img{object-position:center 62%}.photo-card figcaption{display:grid;gap:7px;padding:13px}.photo-card figcaption strong{color:#344a3a;font:500 17px 'Playfair Display',serif}.photo-card figcaption span{color:#657066;font-size:11px;line-height:1.65}.photo-card figcaption small{color:#777d72;font-size:9px;line-height:1.55}.photo-card figcaption a{color:#47644d;text-underline-offset:2px}
   @media(max-width:620px){.site-record{grid-template-columns:1fr}}
+  @media(max-width:620px){.photo-grid{grid-template-columns:1fr;gap:14px}.photo-card img{aspect-ratio:16/10}.photo-card:first-child img{object-position:center 64%}}
 </style>
