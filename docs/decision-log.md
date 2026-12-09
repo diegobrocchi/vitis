@@ -16,6 +16,14 @@ Registro sintetico delle scelte e dei problemi già affrontati. Le date sono que
 
 **Accessibilità e limiti.** L'immagine ha testo alternativo e didascalia; la sequenza è descritta anche in testo. Il movimento rispetta `prefers-reduced-motion`. La tavola è dichiarata schematica e non in scala, per non confonderla con una tavola botanica o una misura. Nessun video è stato incorporato perché in questo capitolo non è stato selezionato un filmato didattico necessario e verificato; ogni media futuro deve aggiungere comprensione, fonti e alternative accessibili.
 
+## 2026-12-09 — Etichetta come punto d'ingresso, non come spiegazione
+
+**Direzione di prodotto.** Il lettore parte dal testo dell'etichetta e lo segue fino ai fenomeni che possono contribuire alle caratteristiche del vino. La home ora rende esplicita questa direzione; il capitolo sulla vite collega cultivar e dichiarazioni geografiche al sito, all'altitudine, all'annata e alle pratiche colturali documentate.
+
+**Modello.** `LabelObservation` conserva la dicitura letterale e lo stato di risoluzione; `WineLot`, `VineyardSite`, misure di altitudine, pratiche, uva, annata, processi e proprietà rimangono concetti distinti con relazioni e fonti. I confronti A/B rendono visibili dati comuni, differenze e informazioni mancanti.
+
+**Limite causale.** L'etichetta non prova da sola la parcella, la quota o le pratiche adottate. Gli effetti di altitudine e gestione dipendono da cultivar, annata, suolo, clima e altre variabili; non dedurre una causa singola da correlazioni o descrizioni d'etichetta. Vedere `data-model.md` per la forma dei record e le relazioni.
+
 ## 2026-12-09 — Prima versione statica su GitHub Pages
 
 **Decisione.** Usare Astro statico e GitHub Pages, con GitHub Actions. Cloudflare non serve alla V0: non ci sono API server o funzioni dinamiche che giustifichino un secondo hosting. Il repository è `diegobrocchi/vitis`, branch `main`.

@@ -61,12 +61,27 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
         <p>Questa rete di relazioni prepara il passaggio al capitolo successivo: l’uva è il risultato temporaneo di una pianta, di una cultivar, di un ambiente e di una storia di sviluppo. Per spiegarne la composizione dovremo osservare maturazione e acino, senza confondere le proprietà della pianta con quelle del frutto o del vino.</p>
       </section>
 
+      <section class="lesson" aria-labelledby="etichetta-vite">
+        <p class="section-number">05 / DALL'ETICHETTA AL VIGNETO</p><h2 id="etichetta-vite">Dove cresce la vite e come viene coltivata</h2>
+        <p>Per spiegare perché due vini cambiano, il nome del vitigno è solo uno dei riferimenti. Occorre collegarlo al luogo in cui l'uva è cresciuta, alle condizioni di quella stagione e alle pratiche davvero documentate. La posizione geografica e l'altitudine possono essere associate a differenze di temperatura, radiazione, disponibilità idrica e fenologia, ma gli effetti dipendono anche da cultivar, suolo, annata e altri fattori. Le ricerche sull'altitudine riportano risultati variabili e segnalano che spesso non è possibile isolare il suo effetto da quello delle variabili correlate.<sup><a href="#fonte-6" aria-label="Fonte 6">[6]</a></sup></p>
+        <p>La gestione della chioma — per esempio disposizione dei germogli, potatura e rimozione delle foglie — modifica l'esposizione e il microclima intorno ai grappoli. Anche qui non esiste una tecnica migliore in assoluto: l'effetto dipende dal vigore della vite, dal sito, dal clima e dal momento dell'intervento.<sup><a href="#fonte-7" aria-label="Fonte 7">[7]</a></sup></p>
+        <dl class="terms site-record">
+          <div><dt>Zona e denominazione</dt><dd>Registrare il termine esatto in etichetta e risolverlo separatamente in luogo geografico o categoria normativa, quando le fonti lo consentono.</dd></div>
+          <div><dt>Appezzamento e altitudine</dt><dd>Collegare il vino a un sito specifico solo con provenienza documentata; associare alla quota unità, metodo e fonte.</dd></div>
+          <div><dt>Annata e condizioni</dt><dd>Descrivere la stagione del raccolto: non dedurla dal nome geografico né generalizzare dati di un altro anno.</dd></div>
+          <div><dt>Pratiche di coltivazione</dt><dd>Collegare allevamento, potatura, gestione della chioma o irrigazione al sito e al periodo documentati; lasciare gli altri campi come ignoti.</dd></div>
+        </dl>
+        <aside class="label-limit"><strong>Regola per il confronto A/B.</strong> Prima si annota ciò che l'etichetta dichiara; poi si cercano luogo, quota, annata e tecniche in fonti indipendenti. Solo dopo si confrontano composizione e proprietà del vino. Una correlazione non basta a dimostrare la causa.</aside>
+      </section>
+
       <section class="sources" id="fonti" aria-labelledby="fonti-heading"><p class="section-number">TRACCIABILITÀ</p><h2 id="fonti-heading">Fonti di questo capitolo</h2><ol>
         <li id="fonte-1"><a href="https://extension.umn.edu/agriculture/specialty-crops/commercial-fruit-production/vineyard-production-and-grape-farming/cold-climate-grapes">Cold-climate grapes: Grapevine anatomy and terminology</a>. University of Minnesota Extension. Revisione indicata dalla pagina: 2026. Consultata il 9 dicembre 2026.</li>
         <li id="fonte-2"><a href="https://pubs.nmsu.edu/_h/H338/">Grapevine Phenology: Annual Growth and Development</a>. New Mexico State University Cooperative Extension Service, H-338. Consultata il 9 dicembre 2026. I dettagli climatici e le date locali riportati nella guida si riferiscono al New Mexico e non vanno generalizzati.</li>
         <li id="fonte-3"><a href="https://powo.science.kew.org/taxon/30478388-2">Vitis vinifera L.</a>. Plants of the World Online, Royal Botanic Gardens, Kew. Scheda tassonomica; consultata il 9 dicembre 2026.</li>
         <li id="fonte-4"><a href="https://www.oiv.int/es/node/3028/download/pdf#page=1">OIV Descriptor list of grape vine varieties and <i>Vitis</i> species, 3ª edizione</a>. Organizzazione internazionale della vigna e del vino, risoluzione OIV-VITI 702-2023. Standard di descrizione ampelografica; consultato il 9 dicembre 2026.</li>
         <li id="fonte-5"><a href="https://cals.cornell.edu/news/2018/11/grapes-101-grapevine-flowers">Grapes 101: Grapevine Flowers</a>. Tim Martinson, Cornell University College of Agriculture and Life Sciences, 5 novembre 2018. Sintesi divulgativa con bibliografia; consultata il 9 dicembre 2026.</li>
+        <li id="fonte-6"><a href="https://oeno-one.eu/article/view/4895">Effects of altitude on the chemical composition of grapes and wine: a review</a>. Georges Mansour et al., <i>OENO One</i>, 56(1), 2022, doi: <a href="https://doi.org/10.20870/oeno-one.2022.56.1.4895">10.20870/oeno-one.2022.56.1.4895</a>. Revisione degli studi e discussione esplicita di risultati dipendenti da cultivar e fattori correlati. Consultata il 9 dicembre 2026.</li>
+        <li id="fonte-7"><a href="https://extension.oregonstate.edu/catalog/pub/em9071">The role of canopy management in vine balance</a>. Oregon State University Extension Service. Effetti e limiti delle pratiche di gestione della chioma. Consultata il 9 dicembre 2026.</li>
       </ol><p class="source-limit">Le fonti sostengono una spiegazione introduttiva, non un protocollo agronomico. I nomi e i termini sono presentati a fini didattici; le misure e le risposte varietali richiedono dati riferiti a metodo, luogo e condizioni sperimentali specifiche.</p></section>
       <nav class="chapter-nav" aria-label="Navigazione tra capitoli"><a href={`${base}manuale/`}>← Torna al manuale</a><span>Prossimo: L’uva</span></nav>
     </main>
@@ -79,4 +94,8 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
   @keyframes stage-pulse{0%,100%{transform:scale(.88);background:#ebeade;box-shadow:0 0 0 0 #82906a00}45%{transform:scale(1.08);background:#82906a;box-shadow:0 0 0 6px #82906a20}}
   @media(prefers-reduced-motion:reduce){.year-dot{animation:none}}
   @media(max-width:620px){.page-frame{padding:0 20px}.topbar{height:66px}.topbar nav{display:none}main{margin:38px auto 55px}.key-idea{grid-template-columns:1fr;gap:8px;padding:19px}.terms{grid-template-columns:1fr}.cycle{grid-template-columns:repeat(2,1fr)}.cycle li{padding:13px 10px 13px 0;border-bottom:1px solid #e1e1d7}.year-figure{padding:18px 14px}.year-panels{grid-template-columns:1fr;gap:8px}.year-panel{min-height:0;padding:15px}.year-tag{margin-bottom:8px}.year-flow{margin-right:22px;margin-left:22px}.lesson h2{font-size:27px}.chapter-nav{font-size:11px}footer>span{display:none}}
+</style>
+<style>
+  .label-limit{padding:13px 16px;border-left:2px solid #a27958;background:#f0eee6;color:#596258;font-size:12px;line-height:1.7}.label-limit strong{color:#344a3a}.site-record{margin-top:22px}
+  @media(max-width:620px){.site-record{grid-template-columns:1fr}}
 </style>

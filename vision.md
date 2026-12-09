@@ -4,7 +4,9 @@
 
 VITIS è un ambiente di studio e consultazione scientifica del vino. Aiuta a capire come le proprietà dell'uva e del vino emergono dall'interazione fra biologia, ambiente, composizione chimica, trasformazioni enologiche e percezione sensoriale.
 
-Il progetto privilegia modelli esplicativi: descrivere i fenomeni con il minor numero ragionevole di variabili indipendenti, rendendo visibili meccanismi, evidenze e limiti. L'obiettivo è permettere al lettore di formulare ipotesi motivate anche davanti a un vino o a un fenomeno non ancora incontrato.
+Il punto di partenza è il nome che il lettore incontra sull'etichetta. VITIS lo collega alle entità che quel nome dichiara o identifica e alle variabili che possono contribuire alle caratteristiche del vino: sito e ambiente, altitudine, cultivar, annata, pratiche di coltivazione, trasformazioni e misure del prodotto.
+
+Il progetto privilegia modelli esplicativi: descrivere i fenomeni con il minor numero ragionevole di variabili indipendenti, rendendo visibili meccanismi, evidenze, dati mancanti e limiti. L'obiettivo è permettere al lettore di formulare ipotesi motivate e confrontare due vini senza imparare a memoria schede isolate.
 
 ## Destinatari
 
@@ -15,6 +17,10 @@ Il progetto privilegia modelli esplicativi: descrivere i fenomeni con il minor n
 ## Principio di organizzazione
 
 VITIS non tratta come categorie equivalenti vitigno, territorio, denominazione, annata, pratica enologica e caratteristica sensoriale. Li rappresenta come dimensioni distinte che possono interagire.
+
+L'etichetta è un indice di ricerca, non una spiegazione causale. Il sistema conserva separatamente il testo dichiarato in etichetta, la sua risoluzione a un'entità controllata e le affermazioni documentate sul vino. Un nome geografico, per esempio, non basta da solo a stabilire la parcella, l'altitudine o le pratiche adottate. Le informazioni non disponibili restano esplicitamente ignote; non si completano per supposizione.
+
+Il percorso esplicativo è: **nome in etichetta → identità dichiarate → sito e condizioni di coltivazione → uva e sua composizione → processi enologici → proprietà misurate e percepite**. La relazione è condizionale e multilivello: altitudine, clima, cultivar, annata, suolo, gestione della chioma e vinificazione interagiscono. Non si attribuisce il risultato a una singola variabile senza evidenza adeguata.
 
 Il percorso concettuale va dalle basi ai fenomeni osservabili:
 
@@ -40,6 +46,7 @@ Il percorso concettuale va dalle basi ai fenomeni osservabili:
 - Dati e affermazioni devono conservare unità, contesto, provenienza e incertezza quando disponibili.
 - Sinonimi e nomi locali non devono creare duplicati concettuali.
 - Le differenze fra entità devono essere spiegabili attraverso proprietà e relazioni esplicite.
+- Il confronto fra vini deve mostrare quali variabili sono uguali, quali differiscono, quali sono documentate e quali mancano; non deve dedurre caratteristiche del vino da una sola voce in etichetta.
 - L'interfaccia deve distinguere fatti documentati, interpretazioni e informazioni mancanti.
 
 ## Fuori ambito iniziale

@@ -76,8 +76,10 @@ Non dichiarare una verifica non eseguita. Se la verifica remota non è disponibi
 - Collega le affermazioni verificabili a riferimenti bibliografici vicini nel testo e descrivi le fonti in fondo al capitolo.
 - Preferisci fonti primarie, istituzionali o universitarie; indica quando una fonte tratta un contesto locale e non generalizzarne i valori.
 - Distingui fatti, spiegazioni introduttive e limiti. Non inserire misure o intervalli senza matrice, metodo, condizioni e fonte.
+- Parti dal nome effettivamente riportato in etichetta; conserva il testo originale e lo stato di risoluzione prima di collegarlo a entità del modello.
+- Tieni distinte dichiarazione d'etichetta, geografia della denominazione, sito/appezzamento, quota misurata, condizioni dell'annata e pratiche colturali. Non trasformare un dato mancante in un'inferenza.
+- Quando confronti vini A e B, mostra variabili comuni, differenze documentate e informazioni assenti; non attribuire causalità a una sola variabile senza evidenza che ne isoli l'effetto.
 - Usa elementi HTML semantici, titoli gerarchici, collegamenti descrittivi e testi comprensibili senza elementi grafici o interattivi.
-- Aggiungi immagini e animazioni solo quando chiariscono un concetto; fornisci testo alternativo, didascalia e una spiegazione testuale equivalente. Rispetta `prefers-reduced-motion`; ogni video deve avere sottotitoli o trascrizione e indicare la fonte.
 - Aggiungi immagini e animazioni solo quando chiariscono un concetto; fornisci testo alternativo, didascalia e una spiegazione testuale equivalente. Rispetta `prefers-reduced-motion`; ogni video deve avere sottotitoli o trascrizione e indicare la fonte.
 - Il capitolo iniziale è `src/pages/manuale/la-vite.astro`; aggiungendo un capitolo, collegalo anche all'indice `src/pages/manuale/index.astro`.
 - Le illustrazioni locali vivono in `public/illustrazioni/`; trattale come schemi didattici se non rappresentano misure o morfologia in scala.

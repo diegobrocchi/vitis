@@ -46,6 +46,12 @@ Se la rete non è disponibile o non è possibile verificare `version.json`, l'ap
 
 Pagefind indicizza le pagine generate e i metadati di ricerca esposti nel markup. I dati del grafo vengono validati in fase di build; Cytoscape.js carica soltanto il sottoinsieme necessario alla vista richiesta, con una rappresentazione testuale accessibile come alternativa.
 
+## Esplorazione a partire dall'etichetta
+
+Il percorso di consultazione futuro parte dal testo di un'etichetta e risolve i termini dichiarati in entità del modello (cultivar, denominazione, territorio, annata, produttore). Da lì permette di seguire collegamenti documentati a sito/appezzamento, altitudine misurata, condizioni della stagione, pratiche di coltivazione, composizione dell'uva, vinificazione e proprietà del vino. Il testo in etichetta, la descrizione del sito e le affermazioni causali sono oggetti distinti, con provenienze diverse.
+
+Il confronto fra due vini evidenzia dati comuni, differenze e campi ignoti. Non attribuisce una differenza a quota, zona o tecnica sulla sola base di una correlazione o di una descrizione d'etichetta; le misure si confrontano solo con unità, matrice, metodo e contesto compatibili. Il data model è definito in `data-model.md`.
+
 ## Vincoli
 
 - Preferire generazione statica e dipendenze client minime.

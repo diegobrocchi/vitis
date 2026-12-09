@@ -8,6 +8,9 @@ VITIS è un progetto editoriale e software per spiegare il vino attraverso entit
 
 - Mantieni distinti vitigno, specie, territorio, denominazione, annata, pratica enologica, proprietà e percezione sensoriale.
 - Preferisci spiegazioni causali e variabili misurabili a classificazioni ridondanti o aggettivi non definiti.
+- Tratta il testo in etichetta come punto di accesso e come dichiarazione da registrare; collegalo a vitigno, denominazione, territorio o annata solo con risoluzione esplicita, mantenendo distinti i livelli.
+- Collega le proprietà del vino a sito, altitudine, condizioni dell'annata, pratiche colturali e processi solo con fonti e contesto. Non dedurre pratiche o cause da un nome geografico; lascia i dati mancanti come ignoti.
+- Nei confronti fra vini mostra variabili note, differenti e mancanti. Non attribuire differenze a una singola causa quando le variabili interagiscono o le evidenze non isolano l'effetto.
 - Non inventare dati, fonti, DOI, risultati sperimentali o relazioni scientifiche. Marca gli esempi come illustrativi.
 - Collega affermazioni e misurazioni a fonti e contesto; conserva unità, metodo e limiti disponibili.
 - Usa identificatori stabili e riferimenti espliciti. Evita duplicati causati da sinonimi o varianti ortografiche.
