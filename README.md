@@ -40,3 +40,9 @@ Il pulsante **Installa app** avvia il prompt nativo nei browser compatibili. Su 
 ## Ambito della V0
 
 Questa versione presenta la visione e il percorso introduttivo dalla vite alla percezione. Knowledge graph interattivo, ricerca dedicata, archivio bibliografico e backoffice sono fasi successive. I contenuti attuali non presentano dati sperimentali specifici senza fonti.
+
+## Documentazione del progetto
+
+- [Guida di sviluppo](docs/development-guide.md): struttura, flusso di lavoro, regole anti-regressione e accessibilità.
+- [Registro tecnico](docs/decision-log.md): decisioni, problemi risolti e verifiche delle versioni pubblicate.
+- [Istruzioni per gli agenti](AGENTS.md): vincoli permanenti e ordine di lettura.

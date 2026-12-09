@@ -1,0 +1,53 @@
+# VITIS — Registro tecnico e delle attività
+
+Registro sintetico delle scelte e dei problemi già affrontati. Le date sono quelle delle modifiche pubblicate.
+
+## 2026-12-09 — Prima versione statica su GitHub Pages
+
+**Decisione.** Usare Astro statico e GitHub Pages, con GitHub Actions. Cloudflare non serve alla V0: non ci sono API server o funzioni dinamiche che giustifichino un secondo hosting. Il repository è `diegobrocchi/vitis`, branch `main`.
+
+**Problema corretto: percorso base dei project site.** La prima build usava `BASE_URL` senza normalizzare lo slash finale; alcuni link diventavano `/vitismanuale/` e il manifest veniva referenziato come `/vitismanifest.webmanifest`.
+
+**Correzione e prevenzione.** I componenti normalizzano `BASE_URL` con uno slash finale. La build va controllata sia sul root path sia simulando il base `/vitis/`. Non introdurre link interni con il nome del repository codificato a mano.
+
+**Problema corretto: Pages non ancora attivo.** La prima run fallì nello step `Setup Pages` con `Get Pages site failed / Not Found`, perché Pages non era ancora stato abilitato/configurato per GitHub Actions al momento della run. Dopo aver selezionato GitHub Actions nelle impostazioni e rilanciato la run, build e deploy riuscirono.
+
+**Procedura.** Se il primo deploy fallisce con quell'errore, verificare `Settings → Pages → Build and deployment → Source: GitHub Actions`, poi rilanciare la run. Non modificare la build per aggirare un'impostazione di repository mancante.
+
+**Riferimento.** Commit `4bc6e4b`.
+
+## 2026-12-09 — Rimozione avvisi Node 20
+
+**Problema.** Le annotazioni della run segnalavano che checkout, configure-pages, setup-node e upload artifact usavano Node 20, ormai deprecato sui runner.
+
+**Correzione.** Aggiornate le action a `checkout@v7`, `configure-pages@v6`, `setup-node@v7`, `upload-pages-artifact@v5` e `deploy-pages@v5`. La nuova run è riuscita senza annotazioni di deprecazione.
+
+**Prevenzione.** Prima di aggiornare le action, consultare le release ufficiali e controllare il runtime Node dichiarato, incluse le action composite che possono incorporare upload-artifact. Dopo l'aggiornamento verificare le annotazioni della run, non solo il codice di uscita.
+
+**Riferimento.** Commit `fdc0154`.
+
+## 2026-12-09 — Installazione PWA
+
+**Implementazione.** Aggiunto il pulsante che apre il prompt nativo dove disponibile e istruzioni per aggiungere VITIS alla schermata Home su iOS. Aggiunte icone PNG 180, 192 e 512 px, un'icona maskable e metadati Apple.
+
+**Verifica.** Build Astro e deploy Pages riusciti; il pulsante è stato verificato sulla pagina pubblicata.
+
+**Riferimento.** Commit `1ce7296`.
+
+## 2026-12-09 — Blocco contenuti obsoleti
+
+**Problema.** Il vecchio service worker faceva fetch della rete, ma se falliva restituiva `caches.match(request)` o la home in cache. Il network-first riduceva la probabilità di stale, ma non impediva di mostrare contenuti vecchi durante un'interruzione o un errore temporaneo.
+
+**Correzione.** Le pagine e `version.json` passano alla rete con `cache: 'no-store'`; non c'è fallback HTML nella Cache API. Se non si può verificare la versione, l'interfaccia nasconde i contenuti e chiede una connessione. Si memorizzano soltanto asset Astro content-hash. Il workflow stampa il commit SHA nel service worker e in `version.json`; il client confronta i due identificatori all'avvio, al ritorno in primo piano e ogni 30 secondi. Il service worker usa `updateViaCache: 'none'`, rimuove le vecchie cache `vitis-*` e riapre i client VITIS quando si attiva.
+
+**Verifica.** `npm run build` riuscito. La run GitHub Actions per il commit `5578a73` ha completato build e deploy; il `vitis-build-id` della pagina online coincide con `version.json`.
+
+**Rischio residuo esplicito.** Nessun sito può conoscere una nuova versione quando il dispositivo è offline o non ha ancora recuperato il nuovo service worker; inoltre la propagazione della pubblicazione può richiedere tempo. Perciò il contenuto offline è stato sacrificato: il comportamento applicativo è fail-closed, non un'affermazione di garanzia matematica. Dopo questo cambiamento, i dispositivi installati devono riaprire VITIS almeno una volta con rete per aggiornare il worker e rimuovere le cache VITIS precedenti.
+
+**Prevenzione.** Non ripristinare il fallback stale. Prima di modificare il service worker, consultare gli invarianti in `docs/development-guide.md` e provare almeno una navigazione online, la corrispondenza degli SHA e il messaggio di blocco senza rete.
+
+**Riferimento.** Commit `5578a73`.
+
+## Limite di promessa
+
+La politica impedisce al service worker corrente di restituire HTML dalla propria cache e blocca l'interfaccia se il controllo versione non riesce. Non può aggiornare un telefono scollegato né forzare un browser che non ha ancora eseguito un controllo del service worker. Descrivere sempre questo limite; non usare la parola “infallibile” per aggiornamenti web distribuiti tramite rete/CDN.

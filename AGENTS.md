@@ -2,7 +2,7 @@
 
 ## Progetto
 
-VITIS è un progetto editoriale e software per spiegare il vino attraverso entità, misure, relazioni e fonti scientifiche. Leggi `vision.md`, `architecture.md` e `data-model.md` prima di cambiare direzione o introdurre nuovi concetti strutturali.
+VITIS è un progetto editoriale e software per spiegare il vino attraverso entità, misure, relazioni e fonti scientifiche. Leggi `vision.md`, `architecture.md`, `data-model.md` e `docs/development-guide.md` prima di cambiare direzione o introdurre nuovi concetti strutturali. Consulta `docs/decision-log.md` prima di modificare un comportamento già corretto.
 
 ## Principi permanenti
 
@@ -22,5 +22,9 @@ VITIS è un progetto editoriale e software per spiegare il vino attraverso entit
 - Prima di modificare, ispeziona i file interessati e le istruzioni locali applicabili.
 - Fai cambiamenti circoscritti alla richiesta e preserva il lavoro preesistente.
 - Aggiorna la documentazione quando una decisione architetturale o del modello dati cambia.
+- Quando correggi un problema, registra sintomo, causa, correzione e verifica in `docs/decision-log.md`; aggiungi una regola preventiva in questa guida se il problema potrebbe ripetersi.
+- Mantieni le modifiche piccole e compatibili. Prima di sostituire una libreria, una strategia di cache o il flusso di deploy, descrivi il motivo e le conseguenze nella documentazione.
+- Non ripristinare cache offline per HTML: è una scelta deliberata di freschezza. In assenza di rete l'interfaccia deve bloccare i contenuti.
+- Prima di pubblicare, controlla il workflow Pages, la build, l'identificatore di versione e le annotazioni della run; dopo il deploy verifica il sito live.
 - Non aggiungere dipendenze o infrastrutture senza una necessità concreta.
 - Riporta con chiarezza cosa è stato cambiato e quali verifiche sono state eseguite.
