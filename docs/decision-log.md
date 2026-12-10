@@ -111,3 +111,13 @@ La politica impedisce al service worker corrente di restituire HTML dalla propri
 ## 2026-12-09 — CTA per il repertorio dei vitigni
 
 **Aggiornamento.** Il collegamento testuale al repertorio fotografico nel capitolo La vite è stato reso un pulsante a tutta larghezza con etichetta esplicita, contrasto elevato, focus da tastiera visibile e descrizione del contenuto. Rimane un normale link HTML, quindi funziona con tastiera, lettori di schermo e apertura in nuova scheda.
+
+## 2026-12-10 — Home orientata alla consultazione al tavolo
+
+**Sintomo.** La home e le pagine del manuale apparivano come pagine editoriali dense, con caratteri troppo piccoli per consultarle rapidamente da telefono.
+
+**Decisione e correzione.** La home diventa un orientamento pratico per chi ha un'etichetta davanti: campo di ricerca evidente, tre indizi sensoriali da osservare, spiegazione causale e collegamenti a vitigno, uva, vigneto e cantina. Le fonti sono consultabili dalla stessa pagina. La risposta chiarisce che il solo nome non verifica il profilo della specifica bottiglia e suggerisce domande utili al ristorante. L'interfaccia adotta immagini, titoli grandi, testo con dimensione minima leggibile, schede e comandi adatti al tocco; le pagine del manuale ricevono la stessa base tipografica.
+
+**Limite.** In V0 il campo non interroga un catalogo di etichette: offre un orientamento generale e non inventa un profilo specifico. Le affermazioni generali rimandano alle fonti mostrate in pagina.
+
+**Prevenzione delle regressioni.** Conservare il flusso al tavolo come ingresso principale; non riportare il testo essenziale sotto 18 px (metadati 16 px), non presentare una causa come certa senza evidenza e contesto, e mantenere etichetta, cultivar, sito e pratiche come dimensioni distinte. Consultare `docs/development-guide.md` prima di ridurre tipografia o modificare la home.

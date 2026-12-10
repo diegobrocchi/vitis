@@ -6,6 +6,12 @@ VITIS è un ambiente di studio e consultazione scientifica del vino. Aiuta a cap
 
 Il punto di partenza è il nome che il lettore incontra sull'etichetta. VITIS lo collega alle entità che quel nome dichiara o identifica e alle variabili che possono contribuire alle caratteristiche del vino: sito e ambiente, altitudine, cultivar, annata, pratiche di coltivazione, trasformazioni e misure del prodotto.
 
+## Primo uso: al tavolo
+
+L'interfaccia deve aiutare una persona che ha davanti una carta dei vini o una bottiglia. Il primo gesto è inserire il nome; la risposta separa tre cose: ciò che si può osservare nel bicchiere, i meccanismi che potrebbero spiegarlo e i dati ancora da chiedere (vitigno, uva, vendemmia, sito e vinificazione). Una caratteristica sensoriale non si attribuisce al solo nome del vino, al vitigno o alla quota senza informazioni e fonti specifiche sulla bottiglia.
+
+Finché VITIS non dispone di una scheda verificata per il vino inserito, l'applicazione offre domande e indizi generali, dichiarando chiaramente il limite. Deve restare utile senza fingere una ricerca o una previsione personalizzata.
+
 Il progetto privilegia modelli esplicativi: descrivere i fenomeni con il minor numero ragionevole di variabili indipendenti, rendendo visibili meccanismi, evidenze, dati mancanti e limiti. L'obiettivo è permettere al lettore di formulare ipotesi motivate e confrontare due vini senza imparare a memoria schede isolate.
 
 ## Destinatari

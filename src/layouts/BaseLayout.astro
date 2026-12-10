@@ -188,28 +188,33 @@ const buildId = import.meta.env.PUBLIC_BUILD_ID || 'development';
   </body>
 </html>
 <style is:global>
-  :root { font-family: 'DM Sans', sans-serif; color: #202b26; background: #f4f3ec; font-synthesis: none; text-rendering: optimizeLegibility; }
+  :root { font-family: 'DM Sans', sans-serif; font-size: 18px; color: #202b26; background: #f4f3ec; font-synthesis: none; text-rendering: optimizeLegibility; }
   * { box-sizing: border-box; }
-  body { margin: 0; min-width: 320px; }
+  body { margin: 0; min-width: 320px; font-size: 18px; }
   a { color: inherit; }
   button, a { -webkit-tap-highlight-color: transparent; }
-  .install-dialog { width: min(420px, calc(100vw - 32px)); border: 1px solid #d5d5c8; padding: 28px; color: #263b30; background: #f4f3ec; box-shadow: 0 20px 70px #16281f40; }
+  p { font-size: max(18px, 1rem) !important; line-height: 1.65 !important; }
+  small, figcaption, .eyebrow, .section-number, .edition, .stage-tag, .art-label, .art-caption, .caption-number, .chapter-label, .contents > span, .contents a, .concepts span, .terms dd, .cycle li span, .photo-card figcaption, .card-meta, .credit, .breadcrumbs, .sources li, .source-note, .source-limit, .label-limit, .label-status, footer > span, footer > a:last-child { font-size: max(16px, .9rem) !important; line-height: 1.5 !important; }
+  .topbar nav a { font-size: max(16px, .9rem) !important; }
+  .top-cta, .install-cta, button, input, select, textarea { font-size: max(17px, 1rem) !important; }
+  .install-dialog { width: min(480px, calc(100vw - 32px)); border: 1px solid #d5d5c8; padding: 28px; color: #263b30; background: #f4f3ec; box-shadow: 0 20px 70px #16281f40; }
   .install-dialog::backdrop { background: #13231bcc; }
-  .install-dialog .eyebrow { font: 10px 'DM Mono', monospace; letter-spacing: .13em; color: #71805c; }
-  .install-dialog h2 { margin: 14px 0 10px; font: 500 28px 'Playfair Display', serif; }
-  .install-dialog p, .install-dialog li { color: #69736b; font: 13px/1.65 'DM Sans', sans-serif; }
+  .install-dialog .eyebrow { font: 700 16px/1.5 'DM Sans', sans-serif; letter-spacing: .08em; color: #71805c; }
+  .install-dialog h2 { margin: 14px 0 10px; font: 600 32px/1.2 'Playfair Display', serif; }
+  .install-dialog p, .install-dialog li { color: #4f5c53; font: 18px/1.6 'DM Sans', sans-serif; }
   .install-dialog ol { padding-left: 20px; }
-  .install-close { float: right; border: 0; background: transparent; color: #69736b; font-size: 24px; cursor: pointer; }
-  .install-confirm { margin-top: 12px; padding: 12px 18px; border: 0; background: #234437; color: #f6f4eb; font: 600 12px 'DM Sans', sans-serif; cursor: pointer; }
-  .install-cta { font: 12px 'DM Sans', sans-serif; cursor: pointer; }
+  .install-close { float: right; border: 0; background: transparent; color: #69736b; font-size: 28px; cursor: pointer; }
+  .install-confirm { margin-top: 12px; min-height: 54px; padding: 13px 20px; border: 0; border-radius: 12px; background: #234437; color: #f6f4eb; font: 700 17px 'DM Sans', sans-serif; cursor: pointer; }
+  .install-cta { font: 600 17px 'DM Sans', sans-serif; cursor: pointer; }
   .install-cta:disabled { opacity: .7; cursor: default; }
   .install-cta[hidden] { display: none; }
   html.vitis-checking body > :not(#freshness-gate) { visibility: hidden !important; }
   .freshness-gate[hidden] { display: none; }
   .freshness-gate:not([hidden]) { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; padding: 24px; background: #f4f3ec; text-align: center; }
   .freshness-gate > div { max-width: 440px; }
-  .freshness-gate .eyebrow { font: 10px 'DM Mono', monospace; letter-spacing: .13em; color: #71805c; }
-  .freshness-gate h1 { margin: 16px 0 10px; color: #263b30; font: 500 30px 'Playfair Display', serif; }
-  .freshness-gate p { color: #69736b; font: 14px/1.7 'DM Sans', sans-serif; }
-  #freshness-retry { margin-top: 12px; padding: 12px 18px; border: 0; background: #234437; color: #f6f4eb; font: 600 12px 'DM Sans', sans-serif; cursor: pointer; }
+  .freshness-gate .eyebrow { font: 700 16px/1.5 'DM Sans', sans-serif; letter-spacing: .08em; color: #71805c; }
+  .freshness-gate h1 { margin: 16px 0 10px; color: #263b30; font: 600 34px/1.2 'Playfair Display', serif; }
+  .freshness-gate p { color: #4f5c53; font: 18px/1.6 'DM Sans', sans-serif; }
+  #freshness-retry { margin-top: 12px; min-height: 54px; padding: 13px 20px; border: 0; border-radius: 12px; background: #234437; color: #f6f4eb; font: 700 17px 'DM Sans', sans-serif; cursor: pointer; }
+  @media(max-width:620px) { :root, body { font-size: 18px; } .install-dialog { padding: 22px; } .freshness-gate h1 { font-size: 31px; } }
 </style>

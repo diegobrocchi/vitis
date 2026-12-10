@@ -99,6 +99,9 @@ Le GitHub Actions sono fissate alle release Node 24 verificate nel registro tecn
 ## Accessibilità e leggibilità per agenti
 
 - Usa HTML semantico, titoli gerarchici, label esplicite e navigazione da tastiera.
+- Progetta prima per la consultazione rapida da telefono: corpo testo almeno 18 px, metadati almeno 16 px, controlli ampi e azioni principali evidenti. Non ridurre testo essenziale per farlo rientrare in una scheda.
+- La home deve aiutare a leggere un'etichetta e orientarsi al tavolo: distingui ciò che il nome permette di sapere da ciò che richiede dati verificati sulla bottiglia.
+- Mostra le immagini quando aiutano a riconoscere o confrontare un fenomeno; usa didascalie e testo alternativo informativi, senza usare immagini come prova di un'affermazione.
 - I grafi e le visualizzazioni devono avere una rappresentazione testuale accessibile.
 - Scrivi la documentazione in italiano semplice, definisci gli acronimi al primo uso e collega i file con percorsi relativi.
 - Preferisci decisioni esplicite, invarianti e comandi riproducibili a conoscenze implicite nella cronologia della chat.

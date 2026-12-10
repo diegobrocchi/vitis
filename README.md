@@ -1,6 +1,10 @@
 # VITIS
 
-Atlante scientifico del vino, in costruzione. La V0 è una PWA statica in italiano, realizzata con Astro.
+VITIS è una guida visuale al vino, in costruzione. La V0 è una PWA statica in italiano, realizzata con Astro e pubblicata su GitHub Pages.
+
+## Uso al tavolo
+
+Inserisci il nome letto sulla bottiglia o sulla carta. VITIS propone tre indizi sensoriali da osservare e spiega perché potrebbero contare, collegandoli a vitigno, uva, vigneto e vinificazione. Se non esiste ancora una scheda verificata per quella bottiglia, la pagina lo dichiara: il suggerimento resta una guida generale e non una previsione del gusto.
 
 ## Avvio locale
 
@@ -39,7 +43,7 @@ Il pulsante **Installa app** avvia il prompt nativo nei browser compatibili. Su 
 
 ## Ambito della V0
 
-Questa versione presenta la visione e il percorso introduttivo dalla vite alla percezione. Knowledge graph interattivo, ricerca dedicata, archivio bibliografico e backoffice sono fasi successive. I contenuti attuali non presentano dati sperimentali specifici senza fonti.
+L'orientamento iniziale è generale e non interroga ancora un catalogo di vini o bottiglie. La pagina “Vitigni” offre un repertorio visivo iniziale; manuale scientifico, ricerca con dati strutturati, confronto fra etichette, archivio bibliografico completo e backoffice sono fasi successive. I contenuti attuali non presentano dati sperimentali specifici senza fonti.
 
 ## Documentazione del progetto
 
